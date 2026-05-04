@@ -16,8 +16,11 @@ task.spawn(function()
 	local remote = ReplicatedStorage:WaitForChild("ActivateGear")
 
 	while _G.AutoTrapLoop and _G.AutoTrapLoop.Enabled do
-		task.wait(1)
-
+		
+		-- usar delay configurable
+		local delayTime = getgenv().TrapDelay or 1
+		
+		task.wait(delayTime)
 		remote:FireServer("Trap")
 	end
 
